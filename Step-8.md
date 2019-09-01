@@ -4,6 +4,10 @@
 
 ### Configuration
 
+#### Reference TypeScript
+
+Run ```npm link typescript``` to link this solution to the version of typescript installed w/ NodeJS. You only need to run this once.
+
 #### Build the solution
 
 Run ```npm run build``` to create the ```dist/sp-forms.js``` bundled JavaScript file.
