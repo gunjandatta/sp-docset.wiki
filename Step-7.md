@@ -26,4 +26,21 @@ window["DocSetDemo"] = {
 Helper.SP.SOD.notifyScriptLoadedAndExecuteWaitingJobs("docset-demo");
 ```
 
+#### Custom Styling
+
+The SASS referenced by the main source file will hide the top-left webpart zone, displaying an image by default for the document set homepage. Use this file to add other custom styling for the dashboard.
+
+### [styles.scss](https://raw.githubusercontent.com/gunjandatta/sp-docset/master/src/styles.scss)
+
+```scss
+/*
+    SharePoint Online (You will have to adjust for SharePoint On-Premise Environments)
+    Target the top left webpart zone and hide it
+    Adjust the margins to give the right webpart zone the full width
+*/
+#DeltaPlaceHolderMain > table:first-child > tbody > tr > td:first-child {
+    display: none;
+}
+```
+
 ### [[Next Step|Step 8]]
