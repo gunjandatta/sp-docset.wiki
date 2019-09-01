@@ -34,7 +34,7 @@ DocSetDemo.Configuration.install()
 
 #### Library Updates
 
-The solution will add the script editor webparts to the document set homepage, but you will need to access it manually and remove the image and default list form webparts from the page. Access the page at ```[list url]\forms\document set\docsethomepage.aspx```.
+The solution will add the script editor webparts to the document set homepage, but you will need to access it manually and remove the default list form webparts from the page. Access the page at ```[list url]\forms\document set\docsethomepage.aspx```.
 
 ### Test
 
