@@ -11,6 +11,7 @@
 ### Code Overview
 
 * Render a Jumbotron
+* Ensure the page is not being edited, otherwise render the item information
 * Display a loading dialog, until we load the list item information
 * Load the item information from the data source
 * Render the card group
