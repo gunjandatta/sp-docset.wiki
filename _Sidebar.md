@@ -1,0 +1,8 @@
+- [[Create Project|Step 1]]
+- [[Configure Project|Step 2]]
+- [[Code Solution|Step 3]]
+    - [[SharePoint Assets|Step 4]]
+    - [[Data Source|Step 5]]
+    - [[Dashboard|Step 6]]
+    - [[Main Source File|Step 7]]
+- [[Demo|Step 8]]
