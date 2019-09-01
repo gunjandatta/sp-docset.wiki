@@ -24,7 +24,7 @@ Ensure you are view a "Classic Page". There is a link in the bottom left which w
 var s = document.createElement("script"); s.src = "/sites/demo/siteassets/sp-docset.js"; document.head.appendChild(s);
 ```
 
-#### Create the SharePoint Lists
+#### Create the Document Set
 
 ```js
 DocSetDemo.Configuration.install()
@@ -59,3 +59,11 @@ From the display form, click on the "Edit" button and proceed to make an update.
 ![View Form](https://github.com/gunjandatta/sp-docset/blob/master/images/demo-view-form.png)
 
 ![Edit Form](https://github.com/gunjandatta/sp-docset/blob/master/images/demo-edit-form.png)
+
+#### Uninstall Solution
+
+To uninstall the solution, access the document set homepage and run the uninstall command from the browser console.
+
+```js
+DocSetDemo.Configuration.uninstall()
+```
