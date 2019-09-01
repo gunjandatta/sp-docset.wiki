@@ -6,7 +6,7 @@ Now that we have created and configured the project, it's time for the fun stuff
 
 ## Code Example
 
-This code example will create a custom form for storing session information. The form should display a simple parent-child dropdown list for selecting a session.
+This code example will create a dashboard for the document set homepage. This dashboard is designed to display minimal information, so it can be built upon based on client requirements.
 
 ### Source Code
 
