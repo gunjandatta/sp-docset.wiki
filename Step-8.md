@@ -1,4 +1,4 @@
-### [[Previous Step|Step 10]]
+### [[Previous Step|Step 7]]
 
 ## Demo
 
