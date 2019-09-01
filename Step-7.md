@@ -4,7 +4,7 @@
 
 #### Global Variable
 
-The global variable will be created for the script editor webparts that are on the list form pages. We will be utilizing the SharePoint script-on-demand (SOD) library to notify the scripts that the library has been loaded. This will notify the script editor webpart that the library has been loaded, and to call the new/edit/display form render methods.
+The global variable will be created for the script editor webparts that are on the document set homepage. We will be utilizing the SharePoint script-on-demand (SOD) library to notify the scripts that the library has been loaded. This will notify the script editor webpart that the library has been loaded, and to run the dashboard initialization method.
 
 ### [index.ts](https://raw.githubusercontent.com/gunjandatta/sp-docset/master/src/index.ts)
 
