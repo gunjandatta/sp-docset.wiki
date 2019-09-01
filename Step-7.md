@@ -28,7 +28,7 @@ Helper.SP.SOD.notifyScriptLoadedAndExecuteWaitingJobs("docset-demo");
 
 #### Custom Styling
 
-The SASS referenced by the main source file will hide the top-left webpart zone, displaying an image by default for the document set homepage. Use this file to add other custom styling for the dashboard.
+The SASS file _(src/styles.scss)_ referenced by the main source file will hide the top-left webpart zone, displaying an image by default for the document set homepage. Use this file to add other custom styling for the dashboard.
 
 ### [styles.scss](https://raw.githubusercontent.com/gunjandatta/sp-docset/master/src/styles.scss)
 
