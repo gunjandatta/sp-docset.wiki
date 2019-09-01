@@ -8,6 +8,10 @@
      * Add the "Document Set" content type
      * Utilize the "onCreated" event to configure the dashboard homepage
 
+#### Homepage Configuration
+
+The document set homepage will add two script editor webparts to the page. A simple div tag will be placed in the top webpart zone, while the library reference and script to initialize the solution will be placed in the bottom webpart zone.
+
 ### [cfg.ts](https://raw.githubusercontent.com/gunjandatta/sp-docset/master/src/cfg.ts)
 
 ```ts
