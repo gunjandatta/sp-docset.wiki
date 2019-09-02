@@ -67,3 +67,15 @@ To uninstall the solution, access the document set homepage and run the uninstal
 ```js
 DocSetDemo.Configuration.uninstall()
 ```
+
+### Next Steps
+
+This is just a code example, so I kept a lot of code within the various form code files. I encourage you to update this solution and further customize it for your client requirements. Below are some examples of what I recommend you do first.
+
+#### Custom Styling
+
+Add custom css/sass styling for the list item form.
+
+#### Custom Process
+
+Create a choice field to defining the various statues of a process. Create tabs for each status, defined by the choice field. Display the dashboard for each status, and create a new "Next Step" button to move to the next step in the process.
