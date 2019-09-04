@@ -5,7 +5,7 @@
 ### Code Overview
 
 * Methods
-     * getItemID()
+     * getItemId()
           * Gets the "ID" query string value
           * If the ID is not found, the "RootFolder" url can be used to get the item id information
           * This occurs when the document set item contains sub-folders
