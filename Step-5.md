@@ -8,7 +8,7 @@
      * getItemID()
           * Gets the "ID" query string value
           * If the ID is not found, the "RootFolder" url can be used to get the item id information
-          * This occurs when the document set item contains a folder in its associated library webpart
+          * This occurs when the document set item contains sub-folders
      * getItemInfo()
           * Loads the item list form information for the document set
           * We will specify the default Title and DocumentSetDescription fields to display in the list form
