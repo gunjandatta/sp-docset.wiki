@@ -4,10 +4,6 @@ This demo will give a step-by-step tutorial of creating a custom dashboard for a
 
 ![View Session Information](https://github.com/gunjandatta/sp-docset/blob/master/images/demo-view-dashboard.png)
 
-![View Form](https://github.com/gunjandatta/sp-docset/blob/master/images/demo-view-form.png)
-
-![Edit Form](https://github.com/gunjandatta/sp-docset/blob/master/images/demo-edit-form.png)
-
 ## Required Tools
 
 - [NodeJS](https://nodejs.org/en/)
