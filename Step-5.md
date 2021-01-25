@@ -16,66 +16,79 @@
 ### [ds.ts](https://raw.githubusercontent.com/gunjandatta/sp-forms/master/src/docset/ds.ts)
 
 ```ts
-import { ContextInfo, Helper, List, SPTypes } from "gd-sprest-bs";
-
-/** List Name */
-export const ListName = "Doc Set Demo";
+import { Helper, ContextInfo, Web } from "gd-sprest-bs";
 
 /**
- * Configuration
+ * Data Source
  */
-export const Configuration = Helper.SPConfig({
-    ListCfg: [
-        {
-            ListInformation: {
-                Title: ListName,
-                BaseTemplate: SPTypes.ListTemplateType.DocumentLibrary,
-                ContentTypesEnabled: true
-            },
-            ContentTypes: [
-                {
-                    Name: "Dashboard Item",
-                    Description: "Displayed in the ribbon new item text.",
-                    ParentName: "Document Set",
-                    onCreated: () => {
-                        // Get the list document set home page
-                        List(ListName).RootFolder().Folders("Forms").Folders("Document Set").Files("docsethomepage.aspx").execute(page => {
-                            // Add the dashboard webpart
-                            Helper.addScriptEditorWebPart(page.ServerRelativeUrl, {
-                                title: "Dashboard",
-                                description: "Displays the custom dashboard.",
-                                chromeType: "None",
-                                index: 0,
-                                zone: "WebPartZone_Top",
-                                content: '<div id="dashboard"></div>'
-                            });
+export const DataSource = {
+    /**
+     * Gets the item id from the query string value "ID"
+     */
+    getItemId: (): PromiseLike<number> => {
+        // Return a promise
+        return new Promise((resolve, reject) => {
+            let folderUrl = null;
 
-                            // Add the reference to the library and initialize script
-                            // Add the dashboard webpart
-                            Helper.addScriptEditorWebPart(page.ServerRelativeUrl, {
-                                title: "Library Reference",
-                                description: "Loads the dashboard library and initializes the solution.",
-                                chromeType: "None",
-                                index: 0,
-                                zone: "WebPartZone_Bottom",
-                                content: [
-                                    '<script type="text/javascript" src="' + ContextInfo.webServerRelativeUrl + '/siteassets/sp-docset.js"></script>',
-                                    '<script type="text/javascript">',
-                                    '// Wait for the library to be loaded',
-                                    'SP.SOD.executeOrDelayUntilScriptLoaded(function() {',
-                                    '\t// Render the dashboard',
-                                    '\tDocSetDemo.Dashboard(document.querySelector("#dashboard"));',
-                                    '}, "docset-demo");',
-                                    '</script>'
-                                ].join('\n')
-                            });
-                        });
-                    }
+            // Get the item id from the querystring
+            let qs = document.location.search.split('?');
+            qs = qs.length > 0 ? qs[1].split('&') : [];
+            for (let i = 0; i < qs.length; i++) {
+                let qsItem = qs[i].split('=');
+                let key = qsItem[0];
+                let value = qsItem[1];
+
+                // See if this is the "id" key
+                if (key == "ID") {
+                    // Resolve the promise
+                    resolve(parseInt(value));
+                    return;
                 }
-            ]
-        }
-    ]
-});
+                // Else, see if this is the root folder url
+                else if (key == "RootFolder") {
+                    // Decode the folder url
+                    folderUrl = decodeURIComponent(value);
+
+                    // Get the root folder of the document set
+                    let rootFolder = folderUrl.replace(ContextInfo.listUrl + "/", "").split('/')[0];
+
+                    // Set the root folder url
+                    folderUrl = [ContextInfo.listUrl, rootFolder].join('/');
+                }
+            }
+
+            // See if the folder url exists
+            if (folderUrl) {
+                // Get the folder's associate list item
+                Web().getFolderByServerRelativeUrl().ListItemAllFields().execute(item => {
+                    // Resolve the promise
+                    resolve(item.Id);
+                }, reject);
+            }
+
+            // Reject the promise
+            reject("Unable to find item information in querystring.");
+        });
+    },
+
+    /**
+     * Gets the item information
+     */
+    getItemInfo: (): PromiseLike<Helper.IListFormResult> => {
+        // Return a promise
+        return new Promise((resolve, reject) => {
+            // Get the item id
+            DataSource.getItemId().then(itemId => {
+                // Get the item information
+                Helper.ListForm.create({
+                    listName: ContextInfo.listTitle,
+                    itemId,
+                    fields: ["Title", "DocumentSetDescription"]
+                }).then(resolve, reject);
+            }, reject);
+        });
+    }
+}
 ```
 
 ### [[Next Step|Step 6]]
