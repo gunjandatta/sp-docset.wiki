@@ -13,7 +13,7 @@
           * Loads the item list form information for the document set
           * We will specify the default Title and DocumentSetDescription fields to display in the list form
 
-### [ds.ts](https://raw.githubusercontent.com/gunjandatta/sp-forms/master/src/docset/ds.ts)
+### [ds.ts](https://raw.githubusercontent.com/gunjandatta/sp-docset/master/src/ds.ts)
 
 ```ts
 import { Helper, ContextInfo, Web } from "gd-sprest-bs";
